@@ -140,8 +140,8 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:40px 0;color:var
       <div class="cta" style="margin-top:30px">
         <a class="btn big" id="downloadBtn" href="#">⬇ Download Juno for Mac</a>
       </div>
-      <div class="req"><span>● macOS 11 Big Sur or later</span><span>● Apple Silicon &amp; Intel</span><span>● ~97 MB</span></div>
-      <div class="note"><b>First-time install:</b> because Juno is an indie beta (not yet notarized by Apple), macOS may say it “can’t be opened.” Just <b>right-click the app → Open → Open</b> the first time, or run <code>xattr -cr /Applications/Juno.app</code> in Terminal. After that it opens normally. By installing, you agree to our <a href="terms.html" style="color:var(--a2)">Terms</a> and <a href="privacy.html" style="color:var(--a2)">Privacy Policy</a>.</div>
+      <div class="req"><span>● macOS 11 Big Sur or later</span><span>● Apple Silicon &amp; Intel</span><span>● ~100 MB · .dmg</span></div>
+      <div class="note"><b>How to install:</b> open the downloaded <b>Juno.dmg</b> and drag <b>Juno</b> into your <b>Applications</b> folder.<br><br><b>If macOS says “Apple could not verify Juno is free of malware”:</b> that’s normal for a new indie app that isn’t notarized by Apple yet — Juno is safe. To open it, either:<br>• Go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>“Open Anyway.”</b><br>• <i>Or</i> open <b>Terminal</b> and paste: <code style="background:#11182b;padding:2px 6px;border-radius:6px">xattr -cr /Applications/Juno.app</code> — then open Juno normally.<br><br>By installing, you agree to our <a href="terms.html" style="color:var(--a2)">Terms</a> and <a href="privacy.html" style="color:var(--a2)">Privacy Policy</a>.</div>
     </div>
   </section>
 </div>
@@ -160,7 +160,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:40px 0;color:var
 </footer></div>
 
 <script>
-const DOWNLOAD_URL="https://github.com/lior123456789/juno-app/releases/latest/download/Juno-mac.zip";
+const DOWNLOAD_URL="https://github.com/lior123456789/juno-app/releases/latest/download/Juno.dmg";
 document.getElementById('downloadBtn').href=DOWNLOAD_URL;
 document.querySelectorAll('.dlbtn, .btn.big[href="#download"]').forEach(b=>{});
 addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('s',scrollY>8));

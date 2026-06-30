@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno — your AI chief of staff for Mac</title>
+<meta name="description" content="Juno is a desktop AI assistant that manages your calendar, email, tasks and files, controls your Mac, works in autonomous agents 24/7, and talks back. Download free.">
+<meta property="og:title" content="Juno — your AI chief of staff for Mac">
+<meta property="og:description" content="Schedules, emails, controls your Mac, runs 24/7 agents, sees your screen, makes PDFs. Download free.">
+<style>
+:root{--bg:#070a12;--ink:#eef2fb;--mute:#8b97b4;--dim:#5d6885;--line:rgba(255,255,255,.09);--panel:rgba(255,255,255,.045);--a1:#6d5cff;--a2:#19c3ff;--a3:#ff5ca8;--good:#37e6a4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#aurora{position:fixed;inset:0;z-index:0;opacity:.9}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);background:rgba(7,10,18,.6);border-bottom:1px solid transparent;transition:.3s}
+nav.s{border-color:var(--line)}
+.navin{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo{width:30px;height:30px;border-radius:9px;position:relative;background:radial-gradient(circle at 32% 28%,#a8b6ff,transparent 45%),conic-gradient(from 120deg,var(--a1),var(--a2),var(--a3),var(--a1));box-shadow:0 0 18px rgba(109,92,255,.55)}
+.nlinks{display:flex;align-items:center;gap:26px;font-size:14.5px;color:var(--mute)}
+.nlinks a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(120deg,var(--a1),var(--a2));color:#fff;font-weight:750;font-size:14.5px;padding:11px 19px;border-radius:13px;border:0;cursor:pointer;transition:.16s;box-shadow:0 10px 30px rgba(109,92,255,.32)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.ghost{background:rgba(255,255,255,.06);box-shadow:none;border:1px solid var(--line)}
+.btn.big{padding:16px 28px;font-size:16px;border-radius:15px}
+/* hero */
+.hero{text-align:center;padding:90px 0 40px}
+.pill{display:inline-flex;align-items:center;gap:9px;background:rgba(109,92,255,.13);border:1px solid rgba(109,92,255,.3);color:#c7cdff;font-size:13px;font-weight:650;padding:8px 16px;border-radius:30px;margin-bottom:30px}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 8px var(--good)}
+h1{font-size:clamp(42px,7vw,78px);line-height:1.02;letter-spacing:-.035em;font-weight:850}
+h1 .g{background:linear-gradient(110deg,#a8b6ff,var(--a2),var(--a3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:clamp(17px,2.1vw,21px);color:var(--mute);max-width:660px;margin:24px auto 32px;line-height:1.55}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;align-items:center}
+.cta .meta{font-size:13px;color:var(--dim)}
+.bigorb{width:170px;height:170px;border-radius:50%;margin:54px auto 0;position:relative;background:radial-gradient(circle at 32% 28%,#a8b6ff,transparent 44%),conic-gradient(from 120deg,var(--a1),var(--a2),var(--a3),var(--a1));box-shadow:0 0 90px rgba(109,92,255,.5),inset 0 0 50px rgba(255,255,255,.2);animation:float 6s ease-in-out infinite,spin 22s linear infinite}
+.bigorb:before{content:"";position:absolute;inset:-26px;border-radius:50%;background:conic-gradient(from 0deg,var(--a1),var(--a2),var(--a3),var(--a1));filter:blur(40px);opacity:.45;z-index:-1;animation:spin 16s linear infinite reverse}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* sections */
+.sec{padding:80px 0}
+.eyebrow{text-align:center;color:var(--a2);font-weight:750;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+h2{text-align:center;font-size:clamp(30px,4.5vw,46px);letter-spacing:-.025em;font-weight:850;line-height:1.08}
+.lead{text-align:center;color:var(--mute);font-size:18px;max-width:600px;margin:16px auto 0;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:26px;transition:.22s;backdrop-filter:blur(14px)}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.18);box-shadow:0 26px 60px rgba(5,8,16,.5)}
+.card .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:23px;margin-bottom:16px;background:rgba(109,92,255,.14);border:1px solid rgba(109,92,255,.25)}
+.card h3{font-size:18px;letter-spacing:-.01em}
+.card p{color:var(--mute);font-size:14.5px;margin-top:8px;line-height:1.55}
+/* showcase strip */
+.strip{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:40px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:11px 18px;font-size:14px;color:#cfd8ea}
+.chip b{color:#fff}
+/* download */
+.dl{margin:30px 0 10px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(109,92,255,.16),transparent 60%);border:1px solid var(--line);border-radius:28px;padding:64px 30px}
+.dl h2{margin-bottom:12px}
+.req{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:26px;color:var(--dim);font-size:13.5px}
+.note{max-width:560px;margin:22px auto 0;font-size:13px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;line-height:1.6;text-align:left}
+.note b{color:var(--ink)}
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:60px;padding:40px 0;color:var(--mute);font-size:14px}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+.foot a{color:var(--mute)}.foot a:hover{color:var(--ink)}
+.disc{max-width:760px;margin:18px auto 0;font-size:12px;color:var(--dim);text-align:center;line-height:1.6}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.nlinks a:not(.dlbtn){display:none}}
+</style>
+</head>
+<body>
+<canvas id="aurora"></canvas>
+
+<nav id="nav"><div class="wrap navin">
+  <div class="brand"><span class="logo"></span>Juno</div>
+  <div class="nlinks">
+    <a href="#features">Features</a>
+    <a href="#mac">Mac control</a>
+    <a href="#download">Download</a>
+    <a class="btn dlbtn" href="#download">Download for Mac</a>
+  </div>
+</div></nav>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="pill"><span class="dot"></span>Now in public beta · free</span>
+    <h1>Your <span class="g">AI chief of staff</span><br>that lives on your Mac.</h1>
+    <p class="sub">Juno schedules your calendar, plans your email, runs your Mac by voice or text, builds documents, sees your screen, and works in autonomous agents around the clock — all from one beautiful desktop app.</p>
+    <div class="cta">
+      <a class="btn big" href="#download">⬇ Download for Mac — Free</a>
+      <a class="btn ghost big" href="#features">See what it does</a>
+    </div>
+    <div class="cta" style="margin-top:14px"><span class="meta">macOS 11+ · Apple Silicon &amp; Intel · ~97 MB</span></div>
+    <div class="bigorb"></div>
+  </header>
+</div>
+
+<div class="wrap">
+  <section class="sec" id="features">
+    <div class="eyebrow">One assistant, everything you need</div>
+    <h2>It actually does the work.</h2>
+    <p class="lead">Not just a chatbot. Juno takes real action across your calendar, inbox, files, and your whole Mac.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">📅</div><h3>Calendar &amp; tasks</h3><p>“Schedule a dentist appointment Tuesday at 3.” It plans it, syncs to Apple Calendar, and keeps your day organized.</p></div>
+      <div class="card"><div class="ic">📧</div><h3>Email that plans itself</h3><p>Connect Gmail and Juno reads your inbox, turns meeting invites into events and work into tasks — automatically.</p></div>
+      <div class="card"><div class="ic">🖥️</div><h3>Controls your Mac</h3><p>Open apps, run commands, clean your Downloads, toggle dark mode, see your screen, use your clipboard — by voice or chat.</p></div>
+      <div class="card"><div class="ic">🤖</div><h3>24/7 agents</h3><p>Build autonomous workers that run on a schedule — “every morning, plan my day from email” — even when the app is closed.</p></div>
+      <div class="card"><div class="ic">🎙️</div><h3>Talk to it</h3><p>Speak naturally and Juno speaks back. On-device speech, no setup — your own voice assistant.</p></div>
+      <div class="card"><div class="ic">📄</div><h3>Files &amp; PDFs</h3><p>Drop in a PDF, image, or code file. Juno reads it, reviews it, and builds polished PDFs like resumes on demand.</p></div>
+      <div class="card"><div class="ic">🔎</div><h3>Live web + research</h3><p>Real-time web search and deep-research mode. Read any link, fact-check claims, get current answers.</p></div>
+      <div class="card"><div class="ic">🧠</div><h3>Remembers you</h3><p>Long-term memory across every chat, plus saved conversations you can return to anytime.</p></div>
+      <div class="card"><div class="ic">🎭</div><h3>17 modes &amp; themes</h3><p>Coach, teacher, engineer, doctor, ELI5, debate, and more — plus six color themes to make it yours.</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="sec" id="mac">
+    <div class="eyebrow">The part nobody else does</div>
+    <h2>Juno has hands on your Mac.</h2>
+    <p class="lead">In the desktop app, Juno can actually operate your computer — safely, and only when you ask.</p>
+    <div class="strip">
+      <div class="chip">🖥️ <b>“What’s on my screen?”</b></div>
+      <div class="chip">🎵 <b>“Play some music.”</b></div>
+      <div class="chip">🧹 <b>“Clean my Downloads.”</b></div>
+      <div class="chip">📋 <b>“Fix the grammar on my clipboard.”</b></div>
+      <div class="chip">🌙 <b>“Turn on dark mode.”</b></div>
+      <div class="chip">📂 <b>“Open Xcode and my project.”</b></div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="sec" id="download">
+    <div class="dl">
+      <div class="eyebrow">Download</div>
+      <h2>Get Juno for Mac.</h2>
+      <p class="lead">Free during beta. Create an account in the app and you’re running in under a minute.</p>
+      <div class="cta" style="margin-top:30px">
+        <a class="btn big" id="downloadBtn" href="#">⬇ Download Juno for Mac</a>
+      </div>
+      <div class="req"><span>● macOS 11 Big Sur or later</span><span>● Apple Silicon &amp; Intel</span><span>● ~97 MB</span></div>
+      <div class="note"><b>First-time install:</b> because Juno is an indie beta (not yet notarized by Apple), macOS may say it “can’t be opened.” Just <b>right-click the app → Open → Open</b> the first time, or run <code>xattr -cr /Applications/Juno.app</code> in Terminal. After that it opens normally. By installing, you agree to our <a href="terms.html" style="color:var(--a2)">Terms</a> and <a href="privacy.html" style="color:var(--a2)">Privacy Policy</a>.</div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap"><footer>
+  <div class="foot">
+    <div class="brand"><span class="logo"></span>Juno</div>
+    <div style="display:flex;gap:24px;flex-wrap:wrap">
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+  <p class="disc">Juno is an AI assistant and can make mistakes — review important actions, especially anything that controls your computer, sends email, or changes files. Juno is not a substitute for professional legal, medical, or financial advice. © 2026 Juno. Built by Lior Amsellem.</p>
+</footer></div>
+
+<script>
+const DOWNLOAD_URL="https://github.com/lior123456789/juno-app/releases/latest/download/Juno-mac.zip";
+document.getElementById('downloadBtn').href=DOWNLOAD_URL;
+document.querySelectorAll('.dlbtn, .btn.big[href="#download"]').forEach(b=>{});
+addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('s',scrollY>8));
+/* aurora */
+(function(){const c=document.getElementById('aurora'),x=c.getContext('2d');let W,H;function s(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;}s();addEventListener('resize',s);
+const blobs=[{x:.2,y:.25,r:.55,c:[109,92,255]},{x:.82,y:.2,r:.5,c:[25,195,255]},{x:.6,y:.9,r:.6,c:[255,92,168]},{x:.1,y:.85,r:.45,c:[80,107,255]}];let t=0;
+function f(){t+=.002;x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';blobs.forEach((b,i)=>{const px=(b.x+Math.sin(t+i*1.7)*.06)*W,py=(b.y+Math.cos(t*1.1+i)*.06)*H,r=b.r*Math.min(W,H);const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,`rgba(${b.c[0]},${b.c[1]},${b.c[2]},.16)`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill();});x.globalCompositeOperation='source-over';requestAnimationFrame(f);}f();})();
+</script>
+</body>
+</html>
